@@ -1,15 +1,19 @@
 @extends('layouts.app')
 @section('title', __('ui.nav.students'))
 @section('page-header')
-    <div><h1 class="text-2xl font-semibold tracking-tight">{{ __('ui.register_student') }}</h1></div>
+    <div>
+        <p class="sme-page-eyebrow mb-1.5">Phase 05</p>
+        <h1 class="sme-page-title">{{ __('ui.register_student') }}</h1>
+        <p class="sme-page-desc mt-1.5">{{ __('ui.students_help') }}</p>
+    </div>
 @endsection
 @section('content')
-<form method="POST" action="{{ route('tenant.students.store') }}" class="max-w-3xl space-y-4">
+<form method="POST" action="{{ route('tenant.students.store') }}" class="mx-auto max-w-3xl space-y-4">
     @csrf
     <x-ui.form-section :title="__('ui.student_profile')">
-        <div class="grid gap-4 sm:grid-cols-2">
-            <x-ui.input name="first_name" :label="__('ui.first_name')" :value="old('first_name')" required />
-            <x-ui.input name="last_name" :label="__('ui.last_name')" :value="old('last_name')" />
+        <div class="sme-form-grid">
+            <x-ui.input name="first_name" :label="__('ui.first_name')" :value="old('first_name')" required :error="$errors->first('first_name')" />
+            <x-ui.input name="last_name" :label="__('ui.last_name')" :value="old('last_name')" :error="$errors->first('last_name')" />
             <x-ui.input name="name_bn" :label="__('ui.name_bn')" :value="old('name_bn')" />
             <x-ui.select name="gender" :label="__('ui.gender')">
                 <option value="">—</option>
@@ -24,11 +28,13 @@
             <x-ui.input name="city" :label="__('ui.city')" :value="old('city')" />
             <x-ui.input name="division" :label="__('ui.division')" :value="old('division')" />
         </div>
-        <x-ui.textarea name="address" :label="__('ui.address')" class="mt-4">{{ old('address') }}</x-ui.textarea>
-        <x-ui.textarea name="notes" :label="__('ui.notes')" class="mt-4">{{ old('notes') }}</x-ui.textarea>
-        <div class="mt-6 flex gap-3">
+        <div class="mt-4 space-y-4">
+            <x-ui.textarea name="address" :label="__('ui.address')">{{ old('address') }}</x-ui.textarea>
+            <x-ui.textarea name="notes" :label="__('ui.notes')">{{ old('notes') }}</x-ui.textarea>
+        </div>
+        <div class="sme-form-actions mt-6">
             <x-ui.button type="submit">{{ __('ui.save') }}</x-ui.button>
-            <a href="{{ route('tenant.students.index') }}" class="text-sm font-medium text-muted">{{ __('ui.cancel') }}</a>
+            <a href="{{ route('tenant.students.index') }}" class="text-sm font-medium text-muted hover:text-[color:var(--sme-text)]">{{ __('ui.cancel') }}</a>
         </div>
     </x-ui.form-section>
 </form>

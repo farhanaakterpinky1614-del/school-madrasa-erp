@@ -9,22 +9,22 @@
     $id = $id ?? 'textarea-'.uniqid();
 @endphp
 
-<div class="space-y-1.5">
+<div {{ $attributes->only('class')->class(['sme-field']) }}>
     @if ($label)
-        <label for="{{ $id }}" class="block text-sm font-medium">{{ $label }}</label>
+        <label for="{{ $id }}" class="sme-label">{{ $label }}</label>
     @endif
 
     <textarea
         id="{{ $id }}"
-        {{ $attributes->merge([
-            'class' => 'block w-full rounded-xl border border-sme bg-surface/90 px-3 py-2.5 text-sm shadow-sme-soft transition focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 '.($error ? 'border-danger-500' : ''),
+        {{ $attributes->except('class')->merge([
+            'class' => 'sme-control sme-textarea'.($error ? ' sme-control-invalid' : ''),
             'rows' => $attributes->get('rows', 3),
         ]) }}
     >{{ $slot }}</textarea>
 
     @if ($error)
-        <p class="text-xs text-danger-600">{{ $error }}</p>
+        <p class="sme-field-error" role="alert">{{ $error }}</p>
     @elseif ($hint)
-        <p class="text-xs text-muted">{{ $hint }}</p>
+        <p class="sme-field-hint">{{ $hint }}</p>
     @endif
 </div>

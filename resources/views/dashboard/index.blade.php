@@ -4,16 +4,16 @@
 
 @section('page-header')
     <div>
-        <p class="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-primary-600 dark:text-primary-400">Phase 01</p>
-        <h1 class="text-2xl font-semibold tracking-tight sm:text-[1.7rem]">{{ __('ui.dashboard_title') }}</h1>
-        <p class="mt-1.5 max-w-2xl text-sm text-muted">{{ __('ui.dashboard_subtitle') }}</p>
+        <p class="sme-page-eyebrow mb-1.5">Phase 01</p>
+        <h1 class="sme-page-title">{{ __('ui.dashboard_title') }}</h1>
+        <p class="sme-page-desc mt-1.5 max-w-2xl">{{ __('ui.dashboard_subtitle') }}</p>
     </div>
-    <div class="flex gap-2">
-        <x-ui.button variant="outline" size="sm" type="button" disabled>
+    <div class="sme-page-actions flex flex-wrap gap-2">
+        <x-ui.button variant="outline" type="button" disabled>
             <x-lucide-download class="h-4 w-4" />
             {{ __('ui.export') }}
         </x-ui.button>
-        <x-ui.button size="sm" type="button" disabled>
+        <x-ui.button type="button" disabled>
             <x-lucide-plus class="h-4 w-4" />
             {{ __('ui.new_record') }}
         </x-ui.button>
@@ -21,7 +21,7 @@
 @endsection
 
 @section('content')
-    <div class="mb-6 grid gap-4 sm:grid-cols-3">
+    <div class="mb-6 grid gap-3 sm:grid-cols-3 sm:gap-4">
         <div class="sme-kpi sme-kpi-indigo px-4 py-4 ps-5">
             <p class="text-xs font-semibold uppercase tracking-wide text-muted">{{ __('ui.design_tokens') }}</p>
             <p class="mt-2 text-lg font-semibold tracking-tight">Indigo · Blue · Slate</p>

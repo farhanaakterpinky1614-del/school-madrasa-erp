@@ -14,16 +14,16 @@
         'success' => 'bg-gradient-to-br from-success-700 to-emerald-500 text-white border-transparent shadow-[0_8px_18px_rgba(5,150,105,0.25)] hover:from-success-800 hover:to-emerald-600',
     ];
     $sizes = [
-        'sm' => 'px-2.5 py-1.5 text-xs rounded-lg',
-        'md' => 'px-3.5 py-2 text-sm rounded-xl',
-        'lg' => 'px-4 py-2.5 text-sm rounded-xl',
+        'sm' => 'min-h-9 px-3 py-1.5 text-xs rounded-lg',
+        'md' => 'min-h-11 px-3.5 py-2 text-sm rounded-xl',
+        'lg' => 'min-h-12 px-4 py-2.5 text-sm rounded-xl',
     ];
 @endphp
 
 <button
     type="{{ $type }}"
     {{ $attributes->class([
-        'inline-flex items-center justify-center gap-2 border font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex items-center justify-center gap-2 border font-semibold tracking-tight transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98]',
         $variants[$variant] ?? $variants['primary'],
         $sizes[$size] ?? $sizes['md'],
     ]) }}
