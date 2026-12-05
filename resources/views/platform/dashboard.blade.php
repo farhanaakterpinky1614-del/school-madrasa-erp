@@ -4,13 +4,13 @@
 
 @section('page-header')
     <div>
-        <p class="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-primary-600 dark:text-primary-400">Phase 02</p>
-        <h1 class="text-2xl font-semibold tracking-tight sm:text-[1.7rem]">{{ __('ui.platform_console') }}</h1>
-        <p class="mt-1.5 max-w-2xl text-sm text-muted">{{ __('ui.platform_dashboard_help') }}</p>
+        <p class="sme-page-eyebrow mb-1.5">Phase 02</p>
+        <h1 class="sme-page-title">{{ __('ui.platform_console') }}</h1>
+        <p class="sme-page-desc mt-1.5 max-w-2xl">{{ __('ui.platform_dashboard_help') }}</p>
     </div>
-    <div class="flex gap-2">
+    <div class="sme-page-actions flex gap-2">
         <a href="{{ route('platform.tenants.create') }}">
-            <x-ui.button size="sm" type="button">
+            <x-ui.button type="button">
                 <x-lucide-plus class="h-4 w-4" />
                 {{ __('ui.new_tenant') }}
             </x-ui.button>
@@ -19,23 +19,23 @@
 @endsection
 
 @section('content')
-    <div class="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="mb-6 grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         <div class="sme-kpi sme-kpi-indigo px-4 py-4 ps-5">
             <p class="text-xs font-semibold uppercase tracking-wide text-muted">{{ __('ui.nav.tenants') }}</p>
-            <p class="mt-2 text-2xl font-semibold tracking-tight">{{ $tenantCount }}</p>
+            <p class="mt-2 text-2xl font-semibold tracking-tight tabular-nums">{{ $tenantCount }}</p>
             <p class="mt-1 text-xs text-muted">{{ $activeTenants }} {{ __('ui.status_active') }}</p>
         </div>
         <div class="sme-kpi sme-kpi-emerald px-4 py-4 ps-5">
             <p class="text-xs font-semibold uppercase tracking-wide text-muted">{{ __('ui.nav.institutions') }}</p>
-            <p class="mt-2 text-2xl font-semibold tracking-tight">{{ $institutionCount }}</p>
+            <p class="mt-2 text-2xl font-semibold tracking-tight tabular-nums">{{ $institutionCount }}</p>
         </div>
         <div class="sme-kpi sme-kpi-amber px-4 py-4 ps-5">
             <p class="text-xs font-semibold uppercase tracking-wide text-muted">{{ __('ui.nav.plans') }}</p>
-            <p class="mt-2 text-2xl font-semibold tracking-tight">{{ $planCount }}</p>
+            <p class="mt-2 text-2xl font-semibold tracking-tight tabular-nums">{{ $planCount }}</p>
         </div>
         <div class="sme-kpi sme-kpi-indigo px-4 py-4 ps-5">
             <p class="text-xs font-semibold uppercase tracking-wide text-muted">{{ __('ui.usage_students') }}</p>
-            <p class="mt-2 text-2xl font-semibold tracking-tight">{{ number_format($usageTotals['students']) }}</p>
+            <p class="mt-2 text-2xl font-semibold tracking-tight tabular-nums">{{ number_format($usageTotals['students']) }}</p>
             <p class="mt-1 text-xs text-muted">{{ __('ui.usage_staff') }}: {{ number_format($usageTotals['staff']) }}</p>
         </div>
     </div>

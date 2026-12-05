@@ -136,12 +136,13 @@
         'w-64': ! $store.sidebar.collapsed || window.innerWidth < 1024,
         'w-20': $store.sidebar.collapsed && window.innerWidth >= 1024,
         '-translate-x-full rtl:translate-x-full': ! $store.sidebar.open && window.innerWidth < 1024,
-        'translate-x-0': $store.sidebar.open || window.innerWidth >= 1024
+        'translate-x-0': $store.sidebar.open || window.innerWidth >= 1024,
+        'sme-sidebar-open-mobile': $store.sidebar.open && window.innerWidth < 1024
     }"
     @keydown.escape.window="$store.sidebar.closeMobile()"
 >
-    <div class="relative flex h-16 items-center gap-3 border-b border-white/10 px-4">
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary-400/40 to-transparent"></div>
+    <div class="relative flex h-14 items-center gap-3 border-b border-white/10 px-4 sm:h-16">
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary-400/45 to-transparent"></div>
         <div class="sme-brand-mark flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white">
             <x-lucide-graduation-cap class="h-5 w-5" />
         </div>
@@ -149,9 +150,17 @@
             <p class="truncate text-sm font-semibold tracking-tight text-white">{{ __('ui.app_name') }}</p>
             <p class="truncate text-xs text-sidebar-muted">{{ $brandSub }}</p>
         </div>
+        <button
+            type="button"
+            class="ms-auto inline-flex h-10 w-10 items-center justify-center rounded-xl text-sidebar-muted transition hover:bg-white/5 hover:text-white lg:hidden"
+            @click="$store.sidebar.closeMobile()"
+            aria-label="{{ __('ui.close') }}"
+        >
+            <x-lucide-x class="h-5 w-5" />
+        </button>
     </div>
 
-    <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-4" aria-label="{{ $navTitle }}">
+    <nav class="flex-1 space-y-0.5 overflow-y-auto overscroll-contain px-2.5 py-3 sm:px-3 sm:py-4" aria-label="{{ $navTitle }}">
         <p
             class="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-sidebar-muted/80"
             x-show="! $store.sidebar.collapsed || window.innerWidth < 1024"
@@ -163,13 +172,13 @@
                 href="{{ route($item['route']) }}"
                 @click="$store.sidebar.closeMobile()"
                 @class([
-                    'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200',
+                    'group flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200',
                     'sme-nav-active text-white' => request()->routeIs($item['match']),
                     'text-sidebar-muted hover:bg-white/5 hover:text-white' => ! request()->routeIs($item['match']),
                 ])
             >
                 @svg('lucide-'.$item['icon'], 'h-5 w-5 shrink-0 opacity-90')
-                <span x-show="! $store.sidebar.collapsed || window.innerWidth < 1024">{{ $item['label'] }}</span>
+                <span class="truncate" x-show="! $store.sidebar.collapsed || window.innerWidth < 1024">{{ $item['label'] }}</span>
             </a>
         @endforeach
     </nav>
@@ -177,7 +186,7 @@
     <div class="hidden border-t border-white/10 p-3 lg:block">
         <button
             type="button"
-            class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-sidebar-muted transition-colors hover:bg-white/5 hover:text-white"
+            class="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-sidebar-muted transition-colors hover:bg-white/5 hover:text-white"
             @click="$store.sidebar.toggleCollapse()"
             :aria-expanded="! $store.sidebar.collapsed"
             aria-label="{{ __('ui.toggle_sidebar') }}"

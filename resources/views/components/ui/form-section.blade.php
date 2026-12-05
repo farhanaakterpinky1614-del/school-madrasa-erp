@@ -3,18 +3,18 @@
     'description' => null,
 ])
 
-<section {{ $attributes->class(['overflow-hidden rounded-2xl sme-surface']) }}>
+<section {{ $attributes->class(['sme-panel overflow-hidden rounded-2xl sme-surface']) }}>
     @if ($title || $description)
-        <header class="sme-panel-header px-5 py-4">
+        <header class="sme-panel-header px-4 py-4 sm:px-5">
             @if ($title)
-                <h2 class="text-base font-semibold tracking-tight">{{ $title }}</h2>
+                <h2 class="text-base font-semibold tracking-tight text-[color:var(--sme-text)]">{{ $title }}</h2>
             @endif
             @if ($description)
-                <p class="mt-1 text-sm text-muted">{{ $description }}</p>
+                <p class="mt-1 text-sm leading-relaxed text-muted">{{ $description }}</p>
             @endif
         </header>
     @endif
-    <div class="px-5 py-5">
+    <div class="sme-panel-body px-4 py-5 sm:px-5">
         {{ $slot }}
     </div>
 </section>

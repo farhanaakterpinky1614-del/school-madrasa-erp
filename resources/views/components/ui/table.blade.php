@@ -1,22 +1,30 @@
 @props([
     'headers' => [],
+    'mobileCards' => false,
 ])
 
-<div {{ $attributes->class(['overflow-hidden rounded-2xl sme-surface']) }}>
-    <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-[color:var(--sme-border)] text-sm">
+<div {{ $attributes->class([
+    'sme-table-shell rounded-2xl sme-surface',
+    'overflow-hidden' => ! $mobileCards,
+]) }}>
+    <div @class([
+        'sme-table-scroll overscroll-x-contain',
+        'overflow-x-auto' => ! $mobileCards,
+        'sm:overflow-x-auto' => $mobileCards,
+    ])>
+        <table class="sme-table min-w-full text-sm {{ $mobileCards ? 'sme-table-responsive' : '' }}">
             @if (count($headers))
                 <thead class="sme-panel-header">
                     <tr>
                         @foreach ($headers as $header)
-                            <th scope="col" class="sticky top-0 px-4 py-3.5 text-start text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                            <th scope="col" class="sme-th sticky top-0">
                                 {{ $header }}
                             </th>
                         @endforeach
                     </tr>
                 </thead>
             @endif
-            <tbody class="divide-y divide-[color:var(--sme-border)] bg-[color:var(--sme-surface-solid)]/40">
+            <tbody class="sme-tbody">
                 {{ $slot }}
             </tbody>
         </table>
