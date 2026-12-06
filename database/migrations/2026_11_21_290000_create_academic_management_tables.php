@@ -162,7 +162,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index(['tenant_id', 'due_on']);
-            $table->index(['tenant_id', 'school_class_id', 'subject_id']);
+            $table->index(['tenant_id', 'school_class_id', 'subject_id'], 'cw_assign_class_subj_idx');
         });
 
         Schema::create('learning_materials', function (Blueprint $table) {
@@ -183,7 +183,7 @@ return new class extends Migration
             $table->boolean('is_published')->default(true);
             $table->timestamps();
 
-            $table->index(['tenant_id', 'school_class_id', 'subject_id']);
+            $table->index(['tenant_id', 'school_class_id', 'subject_id'], 'learn_mat_class_subj_idx');
             $table->index(['tenant_id', 'material_type']);
         });
     }

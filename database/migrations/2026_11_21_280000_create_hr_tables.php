@@ -71,7 +71,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index(['tenant_id', 'staff_id']);
-            $table->index(['tenant_id', 'school_class_id', 'section_id']);
+            $table->index(['tenant_id', 'school_class_id', 'section_id'], 'teach_assign_class_sect_idx');
         });
 
         Schema::create('staff_documents', function (Blueprint $table) {
