@@ -37,7 +37,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->unique(['admission_form_template_id', 'field_key'], 'adm_form_field_key_unique');
-            $table->index(['tenant_id', 'admission_form_template_id']);
+            $table->index(['tenant_id', 'admission_form_template_id'], 'adm_fields_tenant_tmpl_idx');
         });
 
         Schema::create('admission_sessions', function (Blueprint $table) {
@@ -161,8 +161,8 @@ return new class extends Migration
             $table->date('ended_on')->nullable();
             $table->timestamps();
 
-            $table->index(['tenant_id', 'academic_year_id', 'school_class_id']);
-            $table->index(['tenant_id', 'student_id', 'is_current']);
+            $table->index(['tenant_id', 'academic_year_id', 'school_class_id'], 'se_tenant_year_class_idx');
+            $table->index(['tenant_id', 'student_id', 'is_current'], 'se_tenant_student_current_idx');
             $table->unique(['tenant_id', 'academic_year_id', 'school_class_id', 'section_id', 'roll_number'], 'enrollment_roll_unique');
         });
 
@@ -241,7 +241,9 @@ return new class extends Migration
         Schema::create('admission_application_documents', function (Blueprint $table) {
             $table->id();
             $table->foreignId('tenant_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('admission_application_id')->constrained('admission_applications')->cascadeOnDelete();
+            $table->foreignId('admission_application_id')
+                ->constrained('admission_applications', 'id', 'adm_app_docs_app_fk')
+                ->cascadeOnDelete();
             $table->string('doc_type', 64)->default('other');
             $table->string('title');
             $table->string('file_path');
